@@ -1,2 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
-import * as catalogus from './catelogus'
+
+export * as product from './product';
+export * as catelogus from './catelogus';

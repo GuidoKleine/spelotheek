@@ -24,8 +24,8 @@ function App() {
             <Route path="vrijwilligers" element={<VolunteerPage />} />
             <Route path="catalogus" element={<CatalogusPage />} />
               <Route path="catalogus/:CategorieInfoParam" element={<CategoryPage />} />
+              <Route path="catalogus/:CategorieInfoParam/:ProductTitle" element={<ProductPage />}/>
             <Route path="openingstijden" element={<OpeningTimesPage />} />
-            <Route path="product/:ProductTitle" element={<ProductPage />}/>
           </Routes>
           <Footer />
         </div>

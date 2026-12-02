@@ -1,4 +1,9 @@
 import { setupServer } from 'msw/node'
-import { handlers } from './handlers/catelogus'
+import * as handlers from './handlers'
+import { type RequestHandler } from 'msw'
  
-export const server = setupServer(...handlers)
+const allHandlers = Object.values(handlers)
+.map((module) => module.default)
+.reduce((a, b) => [...a, ...b], []) as RequestHandler[]
+
+export const server = setupServer(...allHandlers)

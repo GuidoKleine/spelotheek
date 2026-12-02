@@ -7,14 +7,16 @@ function CategoryPage() {
   const { CategorieInfoParam } = useParams();
   const ProductsInfo = BewegingsSpeelgoedProductsData.map((products) => (
     <>
-      <BaseCard>
-        <ProductCard
-          key={products.id}
-          title={products.title}
-          image={products.img}
-          description={products.description}
-        />
-      </BaseCard>
+      <a href={`${products.category}/${products.id}`}>
+        <BaseCard>
+          <ProductCard
+            key={products.id}
+            title={products.title}
+            image={products.img}
+            description={products.description}
+          />
+        </BaseCard>
+      </a>
     </>
   ));
 
