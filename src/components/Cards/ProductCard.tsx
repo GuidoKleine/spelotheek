@@ -2,7 +2,7 @@ import "@/styling/components/ProductCard.css";
 
 interface ProductInformationProps {
   title: string;
-  image: string;
+  image: Blob;
   description: string;
 }
 

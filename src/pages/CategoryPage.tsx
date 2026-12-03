@@ -1,19 +1,38 @@
 import BaseCard from '../components/Cards/BaseCard';
-import BewegingsSpeelgoedProductsData from '../../test/stubs/payloads/BewegingsSpeelgoedProductsData.json';
 import ProductCard from '../components/Cards/ProductCard';
+import { getCategory } from '../api/useCategoryApi';
 import { useParams } from 'react-router';
+import { useState, useEffect } from 'react';
 
 function CategoryPage() {
+
+  type TCategory = {
+    category: string,
+    id: string,
+    title: string,
+    img: Blob,
+    description: string
+  }
+
+  const categoryId = "0"
+  const [ categoryData, setCategoryData ] = useState<TCategory[]>()
+
+  useEffect(() => { 
+    getCategory(categoryId).then((data) => {
+      setCategoryData(data);
+    })
+  }, [])
+
   const { CategorieInfoParam } = useParams();
-  const ProductsInfo = BewegingsSpeelgoedProductsData.map((products) => (
+  const CategoryInfo = categoryData?.map((CategoryInfo) => (
     <>
-      <a href={`${products.category}/${products.id}`}>
+      <a href={`${CategoryInfo.category}/${CategoryInfo.id}`}>
         <BaseCard>
           <ProductCard
-            key={products.id}
-            title={products.title}
-            image={products.img}
-            description={products.description}
+            key={CategoryInfo.id}
+            title={CategoryInfo.title}
+            image={CategoryInfo.img}
+            description={CategoryInfo.description}
           />
         </BaseCard>
       </a>
@@ -24,7 +43,7 @@ function CategoryPage() {
     <>
       <div className="catalogus-page">
         <h2>{CategorieInfoParam}</h2>
-        <div className="catalogus-grid-container">{ProductsInfo}</div>
+        <div className="catalogus-grid-container">{CategoryInfo}</div>
       </div>
     </>
   );

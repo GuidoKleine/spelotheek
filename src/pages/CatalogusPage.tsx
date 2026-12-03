@@ -5,7 +5,7 @@ import { getCatalogus } from '@/api/useCatalogusApi';
 import { useEffect, useState } from 'react';
 
 function CatalogusPage() {
-type Categorie = {
+type TCatelogus = {
   id: string,
   category: string,
   title: string,
@@ -13,7 +13,7 @@ type Categorie = {
   img: string,
 }
 
-  const [catalogus, setCatalogus] = useState<Categorie[]>([]);
+  const [catalogus, setCatalogus] = useState<TCatelogus[]>([]);
 
   useEffect(() => {
     getCatalogus().then((data) => {
